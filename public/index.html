@@ -5,7 +5,10 @@
     <link rel="icon" href="%PUBLIC_URL%/icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
-    <meta name="MDBGame" content="Game to test your cinema knowledge" />
+    <meta
+      name="description"
+      content="Test your movie knowledge: jump from one actor to another through the films and series they share. Beat the clock and chase the best time on every path."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -28,6 +31,26 @@
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
     <title>MDB Game</title>
+    <link rel="canonical" href="https://mdbgames.hudsn.app/" />
+    <!-- Link previews (Open Graph). No og:image: there is no raster image suitable for sharing yet. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MDB Game" />
+    <meta property="og:title" content="MDB Game" />
+    <meta
+      property="og:description"
+      content="Test your movie knowledge: jump from one actor to another through the films and series they share. Beat the clock and chase the best time on every path."
+    />
+    <meta property="og:url" content="https://mdbgames.hudsn.app/" />
+    <meta property="og:locale" content="en_US" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "MDB Game",
+        "alternateName": ["MDBGames", "MovieDB Game"],
+        "url": "https://mdbgames.hudsn.app/"
+      }
+    </script>
     <!-- Analítica propia, sin cookies (hudsn-ops): primero la limpieza de rutas, luego Umami. -->
     <script src="%PUBLIC_URL%/stats.js"></script>
     <script async id="hudsn-stats" src="https://stats.hudsn.app/hs.js" data-website-id="6d65356c-0c7d-4608-b7d5-8898a0041679" data-domains="mdbgames.hudsn.app" data-exclude-hash="true" data-exclude-search="true" data-before-send="hudsnStatsBeforeSend"></script>
