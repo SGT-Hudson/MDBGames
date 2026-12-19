@@ -1,6 +1,6 @@
 {
-  "short_name": "MDB Game",
-  "name": "MovieDB Game",
+  "short_name": "MDBGames",
+  "name": "MDBGames",
   "icons": [
     {
       "src": "icon.svg",
