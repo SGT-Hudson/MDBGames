@@ -3,7 +3,12 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 90vh;
+  /* min-height, not a fixed height: when the content is taller than the
+     window the page grows and scrolls instead of spilling above the top,
+     where it could never be reached. */
+  min-height: 100vh;
+  min-height: 100svh;
+  box-sizing: border-box;
 }
 
 .game-intro {
@@ -110,7 +115,107 @@ img {
   display: none;
 }
 
-@media (max-width: 600px) {
+/* Desktop layout, scaled to fit the window. --u is 1px when there's room and
+   shrinks with short or narrow windows, so logo, cards, arrows and spacing all
+   shrink together and the whole screen fits without scrolling. The buttons
+   shrink less (--b) so they stay easy to hit. Same condition as the phone
+   layout below, negated. */
+@media (width > 900px), (width > 600px) and (orientation: landscape) {
+  .start-container {
+    --u: min(1px, 0.098vh, 0.075vw);
+    --u: min(1px, 0.098svh, 0.075vw);
+    --b: max(var(--u), 0.75px);
+    padding: calc(24 * var(--u)) 16px;
+  }
+
+  .start-container .large-logo {
+    width: calc(500 * var(--u));
+    height: calc(200 * var(--u));
+  }
+
+  .start-container .game-intro {
+    font-size: max(15px, calc(20.8 * var(--u)));
+    margin-bottom: calc(32 * var(--u));
+  }
+
+  .start-middle-section {
+    flex-wrap: nowrap;
+    gap: calc(80 * var(--u));
+    margin-bottom: calc(64 * var(--u));
+  }
+
+  .start-middle-section .large-portrait {
+    width: calc(280 * var(--u));
+    height: auto;
+    padding: calc(9 * var(--u)) calc(9 * var(--u)) 0;
+    border-radius: calc(18 * var(--u));
+  }
+
+  .start-middle-section .large-portrait-image {
+    width: calc(280 * var(--u));
+    height: calc(405 * var(--u));
+  }
+
+  /* Room for a long name to wrap onto two lines on small cards. */
+  .start-middle-section .large-text-name {
+    height: max(22px, calc(35 * var(--u)));
+    line-height: 1.05;
+  }
+
+  .start-middle-section .large-text-image {
+    font-size: max(13px, calc(24 * var(--u)));
+  }
+
+  .start-middle-section .medium-text-image {
+    font-size: max(12px, calc(19 * var(--u)));
+  }
+
+  .start-middle-section .small-text-image {
+    font-size: max(11px, calc(16 * var(--u)));
+  }
+
+  .start-middle-section .super-small-text-image {
+    font-size: max(10px, calc(12 * var(--u)));
+  }
+
+  /* The arrow clip path uses objectBoundingBox units, so it follows this box. */
+  .start-middle-section .arrows {
+    flex-shrink: 0;
+    width: calc(400 * var(--u));
+    height: calc(129 * var(--u));
+  }
+
+  .start-buttons .button {
+    border-width: max(5px, calc(8 * var(--b)));
+    border-radius: calc(18 * var(--b));
+    font-size: calc(30.4 * var(--b));
+  }
+
+  .start-buttons .large-button {
+    width: calc(376 * var(--b));
+    height: calc(72 * var(--b));
+  }
+
+  .start-buttons .small-button {
+    width: calc(72 * var(--b));
+    height: calc(72 * var(--b));
+  }
+
+  .start-buttons .arrow-back {
+    width: calc(40 * var(--b));
+    height: calc(40 * var(--b));
+    padding: calc(6 * var(--b)) calc(3 * var(--b)) calc(6 * var(--b)) 0;
+  }
+
+  .start-buttons .randomize-icon {
+    width: calc(34 * var(--b));
+    height: calc(34 * var(--b));
+  }
+}
+
+/* Phone layout: phones, and tablets held upright (an iPad in portrait fits the
+   desktop row only with tiny cards). */
+@media (max-width: 600px), (max-width: 900px) and (orientation: portrait) {
   /* Group logo / intro / cards near the top and pin the buttons to the
      bottom, so there's no large empty gap in the middle. */
   .start-container {
@@ -123,10 +228,17 @@ img {
     box-sizing: border-box;
   }
 
+  /* index.css only resets these globals up to 600px, so repeat them here for
+     upright tablets. */
   .start-container .large-logo {
     width: 64vw;
     max-width: 280px;
+    height: auto;
     margin: 0 auto;
+  }
+
+  .start-container .button {
+    border-width: 6px;
   }
 
   /* Keep the intro short and tight so the whole screen still fits. */
