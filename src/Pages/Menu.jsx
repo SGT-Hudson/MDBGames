@@ -81,6 +81,9 @@ function Menu() {
             </Link>
           </div>
         </div>
+        <footer className='menu-footer'>
+          <a href='https://hudsn.app/'>More apps at hudsn.app</a>
+        </footer>
       </div>
     </>
   );
